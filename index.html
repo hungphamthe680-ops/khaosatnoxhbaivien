@@ -543,11 +543,11 @@ $("surveyForm").addEventListener("submit", function(e){
   btn.disabled = true; btn.textContent = "Đang gửi…";
 
   var body = new URLSearchParams();
-  body.append("entry.1618901834", name);
-  body.append("entry.1508381843", phone);
-  body.append("entry.46614575", state.unit);
-  body.append("entry.281081243", String(state.price));
-  body.append("entry.1471719272", String(loan));
+  body.append("entry.336095503", name);
+  body.append("entry.1677582656", phone);
+  body.append("entry.391748608", state.unit);
+  body.append("entry.581673848", String(state.price));
+  body.append("entry.1684355963", String(loan));
 
   fetch(FORM_URL, {
     method: "POST",
