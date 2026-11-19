@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Khảo sát nhu cầu vay vốn NHCSXH</title>
+<style>
+  :root{
+    --navy:#14467C;
+    --navy-dark:#0F3560;
+    --bg:#E9EEF3;
+    --card:#ffffff;
+    --text:#1A2332;
+    --muted:#5B6B82;
+    --line:#D6DEE8;
+    --soft:#EAF3FE;
+    --green:#1B7A3D;
+    --green-bg:#EAF7EE;
+    --red:#C0392B;
+    --red-bg:#FDECEA;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 28px}
+  @media(min-width:640px){.wrap{padding:28px 20px 40px}}
+
+  /* Header */
+  .header{
+    background:var(--navy);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:20px 20px 18px;
+    box-shadow:0 4px 14px rgba(20,70,124,.22);
+  }
+  .header-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.28);
+    font-size:12.5px;font-weight:600;letter-spacing:.02em;
+    padding:4px 10px;border-radius:999px;margin-bottom:10px;
+  }
+  .header h1{font-size:22px;line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+  @media(min-width:640px){.header h1{font-size:25px}}
+  .header p{margin:0;font-size:14.5px;line-height:1.55;color:#DCE9F7}
+  .header-steps{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .hstep{flex:1;min-width:100px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px}
+  .hstep b{display:block;font-size:13px}
+  .hstep span{font-size:12px;color:#C7D9EE}
+
+  /* Card */
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    border:1px solid #DEE5EE;
+    box-shadow:0 2px 10px rgba(20,40,70,.06);
+    padding:20px 18px 22px;
+    margin-top:14px;
+  }
+  @media(min-width:640px){.card{padding:24px 24px 26px}}
+
+  .field{margin-bottom:20px}
+  .field:last-of-type{margin-bottom:0}
+  label.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+  label.lbl .req{color:var(--red)}
+  .hint{font-size:13px;color:var(--muted);margin:0 0 8px}
+  input[type="text"],input[type="tel"]{
+    width:100%;
+    min-height:50px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:16px;
+    font-family:inherit;
+    color:var(--text);
+    background:#fff;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,70,124,.14)}
+  input.invalid{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(192,57,43,.12)!important}
+  .err{display:none;color:var(--red);font-size:13.5px;font-weight:600;margin-top:6px}
+  .err.show{display:block}
+
+  /* Unit combobox */
+  .combo{position:relative}
+  .combo input{padding-right:44px}
+  .combo .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:14px}
+  .dropdown{
+    display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 12px 32px rgba(20,40,70,.18);
+    max-height:264px;overflow:auto;
+  }
+  .dropdown.open{display:block}
+  .dd-item{
+    padding:12px 14px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    cursor:pointer;border-bottom:1px solid #EEF2F7;font-size:15px;
+  }
+  .dd-item:last-child{border-bottom:none}
+  .dd-item:hover,.dd-item.active{background:var(--soft)}
+  .dd-item .code{font-weight:700}
+  .dd-item .price{color:var(--muted);font-size:13px;white-space:nowrap}
+  .dd-empty{padding:14px;color:var(--muted);font-size:14px;text-align:center}
+  .dd-head{padding:8px 14px;background:#F3F7FC;font-size:12.5px;color:var(--muted);font-weight:600;border-bottom:1px solid #E6EDF5}
+
+  /* Auto calc box */
+  .calc{
+    display:none;
+    background:var(--soft);
+    border:1.5px solid var(--navy);
+    border-radius:12px;
+    padding:14px 16px;
+    margin:-6px 0 20px;
+  }
+  .calc.show{display:block}
+  .calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0}
+  .calc-row + .calc-row{border-top:1px dashed #B9D2F0;margin-top:6px;padding-top:10px}
+  .calc-label{font-size:14px;color:#2C4A6B}
+  .calc-value{font-size:17px;font-weight:800;color:var(--navy);white-space:nowrap}
+  .calc-value.max{color:var(--green)}
+  .calc-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+
+  /* Segmented */
+  .seg{display:flex;background:#EDF1F6;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-bottom:10px}
+  .seg button{
+    flex:1;min-height:44px;border:none;background:transparent;border-radius:7px;
+    font-family:inherit;font-size:14.5px;font-weight:700;color:var(--muted);cursor:pointer;padding:8px 6px;
+  }
+  .seg button.active{background:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(20,70,124,.3)}
+  .money-wrap{position:relative}
+  .money-wrap .suffix{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    color:var(--muted);font-weight:700;font-size:15px;pointer-events:none;
+  }
+  .money-wrap input{padding-right:44px}
+  .convert{
+    display:none;margin-top:8px;font-size:14.5px;font-weight:700;
+    padding:9px 12px;border-radius:8px;
+  }
+  .convert.ok{display:block;background:var(--green-bg);color:var(--green)}
+  .convert.warn{display:block;background:var(--red-bg);color:var(--red)}
+  .quick-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .quick-row button{
+    min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);
+    background:#fff;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--navy);cursor:pointer;
+  }
+  .quick-row button:active{background:var(--soft)}
+
+  /* Submit */
+  .submit-btn{
+    width:100%;min-height:54px;margin-top:22px;
+    background:var(--navy);color:#fff;border:none;border-radius:11px;
+    font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;
+    box-shadow:0 4px 12px rgba(20,70,124,.28);
+  }
+  .submit-btn:active{background:var(--navy-dark)}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed}
+  .net-error{
+    display:none;margin-top:14px;background:var(--red-bg);border:1px solid #F0B8B2;color:var(--red);
+    border-radius:10px;padding:12px 14px;font-size:14.5px;font-weight:600;line-height:1.5;
+  }
+  .net-error.show{display:block}
+  .foot{ text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:16px 6px 0}
+
+  /* Thank you */
+  .thanks{display:none;text-align:center;padding:14px 4px 6px}
+  .thanks.show{display:block}
+  .thanks-icon{
+    width:64px;height:64px;border-radius:50%;background:var(--green-bg);border:2px solid #BFE6CC;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 14px;
+    color:var(--green);font-size:30px;font-weight:900;
+  }
+  .thanks h2{font-size:20px;margin:0 0 8px}
+  .thanks p{color:var(--muted);font-size:15px;margin:0 0 6px}
+  .thanks .summary{
+    background:#F6F9FC;border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin:16px 0;text-align:left;font-size:14.5px;line-height:1.7;
+  }
+  .thanks .summary b{color:var(--navy)}
+  .again-btn{
+    min-height:50px;padding:10px 22px;border-radius:10px;border:1.5px solid var(--navy);
+    background:#fff;color:var(--navy);font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;width:100%;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <div class="header-badge">🏦 Ngân hàng Chính sách xã hội</div>
+    <h1>Khảo sát nhu cầu vay vốn NHCSXH</h1>
+    <p>Dự án Nhà ở xã hội Bãi Viên — Quý khách chọn căn hộ, hệ thống tự hiện giá trị căn và hạn mức vay tối đa.</p>
+    <div class="header-steps">
+      <div class="hstep"><b>Bước 1</b><span>Điền tên &amp; số điện thoại</span></div>
+      <div class="hstep"><b>Bước 2</b><span>Chọn căn hộ của Quý khách</span></div>
+      <div class="hstep"><b>Bước 3</b><span>Nhập số tiền muốn vay</span></div>
+    </div>
+  </header>
+
+  <div class="card">
+    <!-- FORM VIEW -->
+    <form id="surveyForm" novalidate>
+      <div class="field">
+        <label class="lbl" for="fullName">Họ và tên <span class="req">*</span></label>
+        <input type="text" id="fullName" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A" enterkeyhint="next">
+        <div class="err" id="errName">Quý khách vui lòng nhập họ và tên.</div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="phone">Số điện thoại liên hệ <span class="req">*</span></label>
+        <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="Ví dụ: 0912 345 678" maxlength="13" enterkeyhint="next">
+        <div class="err" id="errPhone">Số điện thoại chưa đúng — cần đủ 10 chữ số và bắt đầu bằng số 0.</div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="unitInput">Căn hộ <span class="req">*</span></label>
+        <p class="hint">Gõ mã căn để tìm nhanh, ví dụ: B-5.24 hoặc C-3.06 — gồm Tòa B và Tòa C.</p>
+        <div class="combo">
+          <input type="text" id="unitInput" placeholder="Chọn hoặc gõ mã căn hộ…" autocomplete="off" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+          <span class="chev">▼</span>
+          <div class="dropdown" id="unitDropdown" role="listbox"></div>
+        </div>
+        <div class="err" id="errUnit">Quý khách vui lòng chọn căn hộ trong danh sách.</div>
+      </div>
+
+      <div class="calc" id="calcBox" aria-live="polite">
+        <div class="calc-row">
+          <span class="calc-label">Giá trị căn hộ <span id="calcUnitCode" style="font-weight:700"></span></span>
+          <span class="calc-value" id="calcPrice">—</span>
+        </div>
+        <div class="calc-row">
+          <span class="calc-label">Vay tối đa (65%)</span>
+          <span class="calc-value max" id="calcMax">—</span>
+        </div>
+        <p class="calc-note">Giá trị căn hộ đã bao gồm kinh phí bảo trì. Hạn mức vay tối đa bằng 65% giá trị căn hộ.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Số tiền dự kiến cần vay <span class="req">*</span></label>
+        <div class="seg" role="tablist" aria-label="Cách nhập số tiền vay">
+          <button type="button" id="segAmount" class="active">Nhập số tiền</button>
+          <button type="button" id="segPercent">Nhập tỉ lệ %</button>
+        </div>
+
+        <div id="amountPanel">
+          <div class="money-wrap">
+            <input type="text" id="loanAmount" inputmode="numeric" placeholder="Ví dụ: 350.000.000" autocomplete="off">
+            <span class="suffix">đ</span>
+          </div>
+          <div class="convert" id="convertAmount"></div>
+        </div>
+
+        <div id="percentPanel" style="display:none">
+          <div class="money-wrap">
+            <input type="text" id="loanPercent" inputmode="decimal" placeholder="Ví dụ: 50 hoặc 32,5" autocomplete="off">
+            <span class="suffix">%</span>
+          </div>
+          <div class="convert" id="convertPercent"></div>
+        </div>
+
+        <div class="quick-row" id="quickRow" style="display:none">
+          <button type="button" data-pct="30">30%</button>
+          <button type="button" data-pct="50">50%</button>
+          <button type="button" data-pct="65">Tối đa 65%</button>
+        </div>
+        <div class="err" id="errLoan">Quý khách vui lòng nhập số tiền dự kiến cần vay.</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Gửi khảo sát</button>
+      <div class="net-error" id="netError">Không gửi được do lỗi kết nối. Quý khách vui lòng thử lại, hoặc nhắn vào nhóm Zalo của dự án để được hỗ trợ.</div>
+    </form>
+
+    <!-- THANKS VIEW -->
+    <div class="thanks" id="thanksView">
+      <div class="thanks-icon">✓</div>
+      <h2>Đã ghi nhận khảo sát của Quý khách. Xin cảm ơn Quý khách!</h2>
+      <p>Thông tin của Quý khách đã được gửi về Ban quản lý dự án để tổng hợp nhu cầu vay vốn NHCSXH.</p>
+      <div class="summary" id="thanksSummary"></div>
+      <button type="button" class="again-btn" id="againBtn">Điền thêm một khảo sát khác</button>
+    </div>
+  </div>
+
+  <p class="foot">Thông tin chỉ dùng để tổng hợp nhu cầu vay vốn và hỗ trợ hồ sơ của dự án.</p>
+</div>
+
+<script>
+/* ============================================================
+   BẢNG GIÁ CĂN HỘ — giá trị đã gồm kinh phí bảo trì (VNĐ)
+   Nguồn: file quản lý bán hàng của dự án (bản chuẩn đã kiểm chứng)
+   ============================================================ */
+var UNITS = {"B-2.01":895579804,"B-2.02":912750146,"B-2.03":916130702,"B-2.04":911059868,"B-2.05":909369590,"B-2.06":1240145390,"B-2.07":1240145390,"B-2.08":1163262329,"B-2.09":916130702,"B-2.10":924582093,"B-2.11":916130702,"B-2.12":916130702,"B-2.15":916130702,"B-2.16":916130702,"B-2.17":911059868,"B-2.18":911059868,"B-2.19":493561191,"B-2.20":1083468230,"B-2.21":916130702,"B-2.22":911059868,"B-2.23":905989034,"B-2.24":1090598446,"B-2.25":1090598446,"B-3.01":895579804,"B-3.02":1058114059,"B-3.03":916130702,"B-3.04":911059868,"B-3.05":909369590,"B-3.06":1240145390,"B-3.07":1240145390,"B-3.08":1163262329,"B-3.09":916130702,"B-3.10":924582093,"B-3.11":916130702,"B-3.12":916130702,"B-3.15":916130702,"B-3.16":916130702,"B-3.17":911059868,"B-3.18":911059868,"B-3.19":493561191,"B-3.20":1083468230,"B-3.21":916130702,"B-3.22":911059868,"B-3.23":905989034,"B-3.24":1090598446,"B-3.25":1090598446,"B-4.01":895579804,"B-4.02":1058114059,"B-4.03":916130702,"B-4.04":911059868,"B-4.05":909369590,"B-4.06":1240145390,"B-4.07":1240145390,"B-4.08":1163262329,"B-4.09":916130702,"B-4.10":924582093,"B-4.11":916130702,"B-4.12":916130702,"B-4.15":916130702,"B-4.16":916130702,"B-4.17":911059868,"B-4.18":911059868,"B-4.19":493561191,"B-4.20":1083468230,"B-4.21":916130702,"B-4.22":911059868,"B-4.23":905989034,"B-4.24":1090598446,"B-4.25":1090598446,"B-5.01":895579804,"B-5.02":1058114059,"B-5.03":916130702,"B-5.04":911059868,"B-5.05":909369590,"B-5.06":1240145390,"B-5.07":1240145390,"B-5.08":1163262329,"B-5.09":916130702,"B-5.10":924582093,"B-5.11":916130702,"B-5.12":916130702,"B-5.15":916130702,"B-5.16":916130702,"B-5.17":911059868,"B-5.18":911059868,"B-5.19":493561191,"B-5.20":1083468230,"B-5.21":916130702,"B-5.22":911059868,"B-5.23":905989034,"B-5.24":1090598446,"B-5.25":1090598446,"B-6.01":895579804,"B-6.02":1058114059,"B-6.03":916130702,"B-6.04":911059868,"B-6.05":909369590,"B-6.06":1240145390,"B-6.07":1240145390,"B-6.08":1163262329,"B-6.09":916130702,"B-6.10":924582093,"B-6.11":916130702,"B-6.12":916130702,"B-6.15":916130702,"B-6.16":916130702,"B-6.17":911059868,"B-6.18":911059868,"B-6.19":493561191,"B-6.20":1083468230,"B-6.21":916130702,"B-6.22":911059868,"B-6.23":905989034,"B-6.24":1090598446,"B-6.25":1090598446,"B-7.01":895579804,"B-7.02":1058114059,"B-7.03":916130702,"B-7.04":911059868,"B-7.05":909369590,"B-7.06":1240145390,"B-7.07":1240145390,"B-7.08":1163262329,"B-7.09":916130702,"B-7.10":924582093,"B-7.11":916130702,"B-7.12":916130702,"B-7.15":916130702,"B-7.16":916130702,"B-7.17":911059868,"B-7.18":911059868,"B-7.19":493561191,"B-7.20":1083468230,"B-7.21":916130702,"B-7.22":911059868,"B-7.23":905989034,"B-7.24":1090598446,"B-7.25":1090598446,"B-8.01":895579804,"B-8.02":1058114059,"B-8.03":916130702,"B-8.04":911059868,"B-8.05":909369590,"B-8.06":1240145390,"B-8.07":1240145390,"B-8.08":1163262329,"B-8.09":916130702,"B-8.10":924582093,"B-8.11":916130702,"B-8.12":916130702,"B-8.15":916130702,"B-8.16":916130702,"B-8.17":911059868,"B-8.18":911059868,"B-8.19":493561191,"B-8.20":1083468230,"B-8.21":916130702,"B-8.22":911059868,"B-8.23":905989034,"B-8.24":1090598446,"B-8.25":1090598446,"B-9.01":895579804,"B-9.02":1058114059,"B-9.03":916130702,"B-9.04":911059868,"B-9.05":909369590,"B-9.06":1240145390,"B-9.07":1240145390,"B-9.08":1163262329,"B-9.09":916130702,"B-9.10":924582093,"B-9.11":916130702,"B-9.12":916130702,"B-9.15":916130702,"B-9.16":916130702,"B-9.17":911059868,"B-9.18":911059868,"B-9.19":493561191,"B-9.20":1083468230,"B-9.21":916130702,"B-9.22":911059868,"B-9.23":905989034,"B-9.24":1090598446,"B-9.25":1090598446,"C-2.01":889056177,"C-2.02":1051460708,"C-2.03":910370133,"C-2.04":905331184,"C-2.05":903651535,"C-2.06":1241102732,"C-2.07":1241102732,"C-2.08":1154788836,"C-2.09":910370133,"C-2.10":918768382,"C-2.11":910370133,"C-2.12":908690484,"C-2.15":905331184,"C-2.16":567721597,"C-2.17":480379812,"C-2.18":482059462,"C-2.19":1091440344,"C-2.20":1091440344,"C-3.01":889056177,"C-3.02":1051460708,"C-3.03":910370133,"C-3.04":905331184,"C-3.05":903651535,"C-3.06":1241102732,"C-3.07":1241102732,"C-3.08":1154788836,"C-3.09":910370133,"C-3.10":918768382,"C-3.11":910370133,"C-3.12":908690484,"C-3.15":905331184,"C-3.16":567721597,"C-3.17":480379812,"C-3.18":482059462,"C-3.19":1091440344,"C-3.20":1091440344,"C-4.01":889056177,"C-4.02":1051460708,"C-4.03":910370133,"C-4.04":905331184,"C-4.05":903651535,"C-4.06":1241102732,"C-4.07":1241102732,"C-4.08":1154788836,"C-4.09":910370133,"C-4.10":918768382,"C-4.11":910370133,"C-4.12":908690484,"C-4.15":905331184,"C-4.16":567721597,"C-4.17":480379812,"C-4.18":482059462,"C-4.19":1091440344,"C-4.20":1091440344,"C-5.01":889056177,"C-5.02":1051460708,"C-5.03":910370133,"C-5.04":905331184,"C-5.05":903651535,"C-5.06":1241102732,"C-5.07":1241102732,"C-5.08":1154788836,"C-5.09":910370133,"C-5.10":918768382,"C-5.11":910370133,"C-5.12":908690484,"C-5.15":905331184,"C-5.16":567721597,"C-5.17":480379812,"C-5.18":482059462,"C-5.19":1091440344,"C-5.20":1091440344,"C-6.01":889056177,"C-6.02":1051460708,"C-6.03":910370133,"C-6.04":905331184,"C-6.05":903651535,"C-6.06":1241102732,"C-6.07":1241102732,"C-6.08":1154788836,"C-6.09":910370133,"C-6.10":918768382,"C-6.11":910370133,"C-6.12":908690484,"C-6.15":905331184,"C-6.16":1071616504,"C-6.17":480379812,"C-6.18":1091440344,"C-6.19":1091440344,"C-7.01":889056177,"C-7.02":1051460708,"C-7.03":910370133,"C-7.04":905331184,"C-7.05":903651535,"C-7.06":1241102732,"C-7.07":1241102732,"C-7.08":1154788836,"C-7.09":910370133,"C-7.10":918768382,"C-7.11":910370133,"C-7.12":908690484,"C-7.15":905331184,"C-7.16":1071616504,"C-7.17":480379812,"C-7.18":1091440344,"C-7.19":1091440344,"C-8.01":889056177,"C-8.02":1051460708,"C-8.03":910370133,"C-8.04":905331184,"C-8.05":903651535,"C-8.06":1241102732,"C-8.07":1241102732,"C-8.08":1154788836,"C-8.09":910370133,"C-8.10":918768382,"C-8.11":910370133,"C-8.12":908690484,"C-8.15":905331184,"C-8.16":1071616504,"C-8.17":480379812,"C-8.18":1091440344,"C-8.19":1091440344,"C-9.01":889056177,"C-9.02":1051460708,"C-9.03":910370133,"C-9.04":905331184,"C-9.05":903651535,"C-9.06":1241102732,"C-9.07":1241102732,"C-9.08":1154788836,"C-9.09":910370133,"C-9.10":918768382,"C-9.11":910370133,"C-9.12":908690484,"C-9.15":905331184,"C-9.16":1071616504,"C-9.17":480379812,"C-9.18":1091440344,"C-9.19":1091440344};
+
+var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf1FbJJXMkZm48uF64zeUhpJg3Z5wk_pnZxLYToclNO2gcmHQ/formResponse";
+var UNIT_KEYS = Object.keys(UNITS).sort();
+
+/* ---------- Helpers ---------- */
+function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+function fmtMoney(n){ return fmt(n) + "đ"; }
+function fmtPct(p){
+  var s = (Math.round(p*10)/10).toFixed(1).replace(".", ",");
+  if(s.endsWith(",0")) s = s.slice(0,-2);
+  return s + "%";
+}
+function $(id){ return document.getElementById(id); }
+
+var state = {
+  unit: null,       // mã căn đã chọn, vd "B-5.24"
+  price: 0,
+  maxLoan: 0,
+  mode: "amount"    // "amount" | "percent"
+};
+
+/* ---------- Unit combobox ---------- */
+var unitInput = $("unitInput"), dropdown = $("unitDropdown");
+
+function renderDropdown(filter){
+  var q = (filter||"").trim().toUpperCase().replace(/\s+/g,"");
+  var matches = UNIT_KEYS.filter(function(k){
+    return !q || k.toUpperCase().replace(/[-\s]/g,"").indexOf(q.replace(/[-\s]/g,"")) !== -1 || k.toUpperCase().indexOf(q) !== -1;
+  });
+  var html = "";
+  if(matches.length === 0){
+    html = '<div class="dd-empty">Không tìm thấy căn hộ phù hợp. Quý khách kiểm tra lại mã căn, ví dụ B-5.24.</div>';
+  } else {
+    html = '<div class="dd-head">' + matches.length + ' căn hộ — chạm để chọn</div>';
+    var show = matches.slice(0, 60);
+    show.forEach(function(k){
+      html += '<div class="dd-item" data-code="'+k+'" role="option"><span class="code">Căn '+k+'</span><span class="price">'+fmtMoney(UNITS[k])+'</span></div>';
+    });
+    if(matches.length > 60) html += '<div class="dd-empty">… gõ thêm để thu hẹp danh sách</div>';
+  }
+  dropdown.innerHTML = html;
+  dropdown.querySelectorAll(".dd-item").forEach(function(el){
+    el.addEventListener("mousedown", function(e){
+      e.preventDefault();
+      selectUnit(el.getAttribute("data-code"));
+      closeDropdown();
+    });
+  });
+}
+function openDropdown(){ renderDropdown(unitInput.value === state.unit ? "" : unitInput.value); dropdown.classList.add("open"); unitInput.setAttribute("aria-expanded","true"); }
+function closeDropdown(){ dropdown.classList.remove("open"); unitInput.setAttribute("aria-expanded","false"); }
+
+function selectUnit(code){
+  state.unit = code;
+  state.price = UNITS[code];
+  state.maxLoan = Math.round(0.65 * state.price);
+  unitInput.value = code;
+  unitInput.classList.remove("invalid");
+  $("errUnit").classList.remove("show");
+  $("calcUnitCode").textContent = "— Căn " + code;
+  $("calcPrice").textContent = fmtMoney(state.price);
+  $("calcMax").textContent = fmtMoney(state.maxLoan);
+  $("calcBox").classList.add("show");
+  $("quickRow").style.display = "flex";
+  updateLoanFeedback();
+}
+
+unitInput.addEventListener("focus", openDropdown);
+unitInput.addEventListener("click", openDropdown);
+unitInput.addEventListener("input", function(){
+  // Gõ khác mã đã chọn => hủy lựa chọn cho tới khi chọn lại trong danh sách
+  if(state.unit && unitInput.value.trim().toUpperCase() !== state.unit){
+    state.unit = null; state.price = 0; state.maxLoan = 0;
+    $("calcBox").classList.remove("show");
+    $("quickRow").style.display = "none";
+  }
+  // Gõ đúng nguyên mã căn thì tự nhận
+  var typed = unitInput.value.trim().toUpperCase();
+  if(UNITS.hasOwnProperty(typed)){ selectUnit(typed); }
+  renderDropdown(unitInput.value);
+  dropdown.classList.add("open");
+  updateLoanFeedback();
+});
+unitInput.addEventListener("blur", function(){ setTimeout(closeDropdown, 150); });
+document.addEventListener("click", function(e){
+  if(!e.target.closest(".combo")) closeDropdown();
+});
+
+/* ---------- Phone ---------- */
+var phoneInput = $("phone");
+phoneInput.addEventListener("input", function(){
+  var digits = phoneInput.value.replace(/\D/g,"").slice(0,10);
+  phoneInput.value = digits;
+  if(/^0\d{9}$/.test(digits)){ phoneInput.classList.remove("invalid"); $("errPhone").classList.remove("show"); }
+});
+$("fullName").addEventListener("input", function(){
+  if(this.value.trim()){ this.classList.remove("invalid"); $("errName").classList.remove("show"); }
+});
+
+/* ---------- Loan amount / percent ---------- */
+var loanAmountInput = $("loanAmount"), loanPercentInput = $("loanPercent");
+
+function parseAmount(){
+  var d = loanAmountInput.value.replace(/\D/g,"");
+  return d ? parseInt(d,10) : 0;
+}
+function parsePercent(){
+  var raw = loanPercentInput.value.trim().replace("%","").replace(",",".");
+  if(raw === "") return NaN;
+  var v = parseFloat(raw);
+  return isNaN(v) ? NaN : v;
+}
+function getLoanValue(){
+  if(state.mode === "amount"){
+    var a = parseAmount();
+    return a > 0 ? a : 0;
+  }
+  var p = parsePercent();
+  if(isNaN(p) || p <= 0 || !state.price) return 0;
+  return Math.round(p/100 * state.price);
+}
+
+function updateLoanFeedback(){
+  var amtBox = $("convertAmount"), pctBox = $("convertPercent");
+  amtBox.className = "convert"; pctBox.className = "convert";
+  loanAmountInput.classList.remove("invalid"); loanPercentInput.classList.remove("invalid");
+
+  if(!state.price){
+    if(state.mode === "amount" && parseAmount() > 0){
+      amtBox.className = "convert warn"; amtBox.style.display="block";
+      amtBox.textContent = "Quý khách chọn căn hộ trước để hệ thống đối chiếu hạn mức 65%.";
+    }
+    if(state.mode === "percent" && !isNaN(parsePercent())){
+      pctBox.className = "convert warn"; pctBox.style.display="block";
+      pctBox.textContent = "Quý khách chọn căn hộ trước để hệ thống tính số tiền.";
+    }
+    return;
+  }
+  amtBox.style.display=""; pctBox.style.display="";
+
+  if(state.mode === "amount"){
+    var a = parseAmount();
+    if(a > 0){
+      var p = a / state.price * 100;
+      if(a > state.maxLoan){
+        amtBox.className = "convert warn";
+        amtBox.textContent = "Số tiền vay tối đa là " + fmtMoney(state.maxLoan) + " (65% giá trị căn hộ)";
+        loanAmountInput.classList.add("invalid");
+      } else {
+        amtBox.className = "convert ok";
+        amtBox.textContent = "≈ " + fmtPct(p) + " giá trị căn hộ";
+      }
+    }
+  } else {
+    var pv = parsePercent();
+    if(!isNaN(pv) && pv > 0){
+      var amt = Math.round(pv/100 * state.price);
+      if(pv > 65){
+        pctBox.className = "convert warn";
+        pctBox.textContent = "Số tiền vay tối đa là " + fmtMoney(state.maxLoan) + " (65% giá trị căn hộ)";
+        loanPercentInput.classList.add("invalid");
+      } else {
+        pctBox.className = "convert ok";
+        pctBox.textContent = "≈ " + fmtMoney(amt);
+      }
+    }
+  }
+}
+
+loanAmountInput.addEventListener("input", function(){
+  var d = loanAmountInput.value.replace(/\D/g,"");
+  loanAmountInput.value = d ? fmt(parseInt(d,10)) : "";
+  $("errLoan").classList.remove("show");
+  updateLoanFeedback();
+});
+loanPercentInput.addEventListener("input", function(){
+  loanPercentInput.value = loanPercentInput.value.replace(/[^\d.,]/g,"");
+  $("errLoan").classList.remove("show");
+  updateLoanFeedback();
+});
+
+function setMode(mode){
+  state.mode = mode;
+  $("segAmount").classList.toggle("active", mode==="amount");
+  $("segPercent").classList.toggle("active", mode==="percent");
+  $("amountPanel").style.display = mode==="amount" ? "block" : "none";
+  $("percentPanel").style.display = mode==="percent" ? "block" : "none";
+  // Đồng bộ giá trị giữa hai chế độ để khách không phải nhập lại
+  if(state.price){
+    if(mode === "percent"){
+      var a = parseAmount();
+      if(a > 0) loanPercentInput.value = String(Math.round(a/state.price*1000)/10).replace(".", ",");
+    } else {
+      var p = parsePercent();
+      if(!isNaN(p) && p > 0) loanAmountInput.value = fmt(Math.round(p/100*state.price));
+    }
+  }
+  updateLoanFeedback();
+}
+$("segAmount").addEventListener("click", function(){ setMode("amount"); });
+$("segPercent").addEventListener("click", function(){ setMode("percent"); });
+
+$("quickRow").querySelectorAll("button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if(!state.price) return;
+    var pct = parseFloat(btn.getAttribute("data-pct"));
+    var amt = Math.round(pct/100 * state.price);
+    loanAmountInput.value = fmt(amt);
+    loanPercentInput.value = String(pct);
+    $("errLoan").classList.remove("show");
+    updateLoanFeedback();
+  });
+});
+
+/* ---------- Submit ---------- */
+$("surveyForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  $("netError").classList.remove("show");
+  var ok = true, firstBad = null;
+
+  var name = $("fullName").value.trim();
+  if(!name){ $("fullName").classList.add("invalid"); $("errName").classList.add("show"); ok=false; firstBad = firstBad||$("fullName"); }
+  var phone = phoneInput.value.replace(/\D/g,"");
+  if(!/^0\d{9}$/.test(phone)){ phoneInput.classList.add("invalid"); $("errPhone").classList.add("show"); ok=false; firstBad = firstBad||phoneInput; }
+  if(!state.unit){ unitInput.classList.add("invalid"); $("errUnit").classList.add("show"); ok=false; firstBad = firstBad||unitInput; }
+
+  var loan = getLoanValue();
+  if(loan <= 0){
+    $("errLoan").textContent = "Quý khách vui lòng nhập số tiền dự kiến cần vay.";
+    $("errLoan").classList.add("show"); ok=false;
+    firstBad = firstBad || (state.mode==="amount" ? loanAmountInput : loanPercentInput);
+    (state.mode==="amount" ? loanAmountInput : loanPercentInput).classList.add("invalid");
+  } else if(state.price && loan > state.maxLoan){
+    $("errLoan").textContent = "Số tiền vay tối đa là " + fmtMoney(state.maxLoan) + " (65% giá trị căn hộ).";
+    $("errLoan").classList.add("show"); ok=false;
+    firstBad = firstBad || (state.mode==="amount" ? loanAmountInput : loanPercentInput);
+  }
+  if(!ok){ if(firstBad) firstBad.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+
+  var btn = $("submitBtn");
+  btn.disabled = true; btn.textContent = "Đang gửi…";
+
+  var body = new URLSearchParams();
+  body.append("entry.1618901834", name);
+  body.append("entry.1508381843", phone);
+  body.append("entry.46614575", state.unit);
+  body.append("entry.281081243", String(state.price));
+  body.append("entry.1471719272", String(loan));
+
+  fetch(FORM_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString()
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "Gửi khảo sát";
+    var pctTxt = fmtPct(loan / state.price * 100);
+    $("thanksSummary").innerHTML =
+      "Họ và tên: <b>" + escapeHtml(name) + "</b><br>" +
+      "Số điện thoại: <b>" + escapeHtml(phone) + "</b><br>" +
+      "Căn hộ: <b>" + escapeHtml(state.unit) + "</b> — giá trị " + fmtMoney(state.price) + "<br>" +
+      "Số tiền dự kiến vay: <b>" + fmtMoney(loan) + "</b> (" + pctTxt + " giá trị căn hộ)";
+    $("surveyForm").style.display = "none";
+    $("thanksView").classList.add("show");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = "Gửi khảo sát";
+    $("netError").classList.add("show");
+    $("netError").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+});
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; });
+}
+
+$("againBtn").addEventListener("click", function(){
+  $("surveyForm").reset();
+  state.unit = null; state.price = 0; state.maxLoan = 0;
+  setMode("amount");
+  loanAmountInput.value = ""; loanPercentInput.value = "";
+  $("calcBox").classList.remove("show");
+  $("quickRow").style.display = "none";
+  $("thanksView").classList.remove("show");
+  $("surveyForm").style.display = "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+</body>
+</html>
