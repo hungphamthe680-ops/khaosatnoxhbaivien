@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Khai báo số tiền NHCSXH duyệt vay — NOXH Bãi Viên</title>
+<style>
+  :root{
+    --navy:#14467C; --navy-dark:#0F3560; --bg:#E9EEF3; --card:#ffffff;
+    --text:#1A2332; --muted:#5B6B82; --line:#D6DEE8; --soft:#EAF3FE;
+    --green:#1B7A3D; --green-bg:#EAF7EE; --red:#C0392B; --red-bg:#FDECEA;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 28px}
+  @media(min-width:640px){.wrap{padding:28px 20px 40px}}
+  .header{background:var(--navy);color:#fff;border-radius:var(--radius);
+    padding:20px 20px 18px;box-shadow:0 4px 14px rgba(20,70,124,.22)}
+  .header-badge{display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    font-size:12.5px;font-weight:600;letter-spacing:.02em;
+    padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .header h1{font-size:22px;line-height:1.25;margin:0 0 8px}
+  .header p{margin:0;font-size:14.5px;color:#D7E5F5}
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;
+    margin-top:16px;box-shadow:0 2px 10px rgba(20,40,70,.07)}
+  .lbl{display:block;font-weight:600;margin:16px 0 6px;font-size:15px}
+  .lbl:first-child{margin-top:0}
+  .req{color:var(--red)}
+  .hint{font-weight:400;color:var(--muted);font-size:13px}
+  input[type=text],input[type=tel],textarea{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
+    font-size:16px;font-family:inherit;background:#fff;color:var(--text)}
+  input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--soft)}
+  .suggest{position:relative}
+  .sug-list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;
+    border:1.5px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(20,40,70,.16);
+    max-height:264px;overflow:auto;z-index:20;display:none}
+  .sug-item{padding:11px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .sug-item:hover,.sug-item:active{background:var(--soft)}
+  .sug-item .nm{font-weight:600}
+  .sug-item .un{color:var(--navy);font-weight:700;white-space:nowrap}
+  .picked{display:none;margin-top:8px;background:var(--green-bg);color:var(--green);
+    border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+  .err{display:none;margin-top:14px;background:var(--red-bg);color:var(--red);
+    border-radius:8px;padding:10px 12px;font-size:14px}
+  .submit-btn{width:100%;margin-top:20px;background:var(--navy);color:#fff;border:none;
+    border-radius:10px;padding:14px;font-size:16.5px;font-weight:700;cursor:pointer}
+  .submit-btn:hover{background:var(--navy-dark)}
+  .submit-btn:disabled{opacity:.6;cursor:wait}
+  .note{margin-top:14px;font-size:13px;color:var(--muted)}
+  .done{display:none;text-align:center;padding:12px 0 4px}
+  .done h2{color:var(--green);font-size:19px;margin:8px 0}
+  .again-btn{margin-top:12px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);
+    border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <span class="header-badge">DỰ ÁN NHÀ Ở XÃ HỘI BÃI VIÊN</span>
+    <h1>Khai báo số tiền NHCSXH duyệt vay</h1>
+    <p>Quý khách vui lòng khai báo số tiền vay đã được Ngân hàng Chính sách xã hội duyệt (theo thông báo/khế ước của ngân hàng) để Công ty cập nhật tiến độ giải ngân cho căn hộ của Quý khách.</p>
+  </div>
+
+  <form class="card" id="f" novalidate>
+    <label class="lbl" for="fullName">Họ và tên <span class="req">*</span><br>
+      <span class="hint">Gõ họ tên — danh sách gợi ý sẽ hiện ra, chạm để chọn đúng tên và căn hộ của Quý khách.</span></label>
+    <div class="suggest">
+      <input type="text" id="fullName" autocomplete="off" placeholder="Ví dụ: Nguyễn Văn A">
+      <div class="sug-list" id="sugList"></div>
+    </div>
+    <div class="picked" id="pickedBox"></div>
+
+    <label class="lbl" for="phone">Số điện thoại <span class="req">*</span></label>
+    <input type="tel" id="phone" inputmode="tel" autocomplete="off" placeholder="Ví dụ: 0912345678">
+
+    <label class="lbl" for="unitInput">Mã căn hộ <span class="req">*</span><br>
+      <span class="hint">Mã căn tự điền khi Quý khách chọn tên trong danh sách gợi ý; nếu chưa đúng, Quý khách sửa trực tiếp.</span></label>
+    <input type="text" id="unitInput" autocomplete="off" placeholder="Ví dụ: B-2.15">
+
+    <label class="lbl" for="amount">Số tiền NHCSXH duyệt vay (VNĐ) <span class="req">*</span></label>
+    <input type="text" id="amount" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 500.000.000">
+    <div class="hint" id="amountWords" style="margin-top:6px"></div>
+
+    <label class="lbl" for="note">Ghi chú <span class="hint">(không bắt buộc)</span></label>
+    <textarea id="note" rows="2" placeholder="Thông tin thêm nếu có"></textarea>
+
+    <div class="err" id="errBox"></div>
+    <button type="submit" class="submit-btn" id="submitBtn">Gửi khai báo</button>
+    <p class="note">Thông tin chỉ dùng cho việc theo dõi hồ sơ căn hộ của Quý khách tại dự án Nhà ở xã hội Bãi Viên.</p>
+  </form>
+
+  <div class="card done" id="doneBox">
+    <div style="font-size:40px">✅</div>
+    <h2>Đã ghi nhận khai báo của Quý khách. Xin cảm ơn Quý khách!</h2>
+    <p class="note" style="text-align:center">Công ty sẽ đối chiếu và cập nhật tiến độ giải ngân theo số tiền duyệt vay Quý khách đã khai báo.</p>
+    <button type="button" class="again-btn" id="againBtn">Điền thêm một khai báo khác</button>
+  </div>
+</div>
+
+<script>
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSetWH9dMKqx7EUWL49tk3f-cXNINktfKAi2lrTzvaDjCoukhQ/formResponse";
+const ENTRY = { name: "entry.713323612", phone: "entry.375852106", unit: "entry.1596962799", amount: "entry.1553103896", note: "entry.1122250118" };
+const KHACH = [{"t": "Đặng Thị Thu Hường", "c": "B-2.06"}, {"t": "Cao Thị Dương", "c": "B-2.08"}, {"t": "Trần Việt Hùng", "c": "B-2.11"}, {"t": "Vũ Phương Thảo", "c": "B-2.15"}, {"t": "Trịnh Đức Tuấn", "c": "B-2.20"}, {"t": "Hoàng Trung Khánh", "c": "B-3.02"}, {"t": "Nguyễn Phương Trinh", "c": "B-3.04"}, {"t": "Bùi Đức Toàn", "c": "B-3.06"}, {"t": "Phạm Phương Anh", "c": "B-3.07"}, {"t": "Đinh Văn Tân", "c": "B-3.08"}, {"t": "Phạm Xuân Thanh", "c": "B-3.11"}, {"t": "Đinh Văn Đình", "c": "B-3.15"}, {"t": "Bùi Thị Nhung", "c": "B-3.20"}, {"t": "Hà Thị Mỹ Hạnh", "c": "B-3.22"}, {"t": "Trịnh Thùy Linh", "c": "B-4.02"}, {"t": "Đặng Xuân Đông", "c": "B-4.04"}, {"t": "Phạm Minh Dũng", "c": "B-4.06"}, {"t": "Lương Thanh Tuấn", "c": "B-4.18"}, {"t": "Đặng Thị Vân Anh", "c": "B-4.19"}, {"t": "Vũ Hữu Phước", "c": "B-4.20"}, {"t": "Hoàng Thị Thêu", "c": "B-4.24"}, {"t": "Trần Thị Huyền Trang", "c": "B-5.02"}, {"t": "Trần Minh Hải", "c": "B-5.07"}, {"t": "Phan Thị Huyền", "c": "B-5.10"}, {"t": "Thào Văn Nguyễn", "c": "B-5.11"}, {"t": "Trần Trung Đức", "c": "B-5.16"}, {"t": "Nguyễn Viết Thao", "c": "B-5.17"}, {"t": "Từ Thị Hằng", "c": "B-5.18"}, {"t": "Nguyễn Thanh Bình", "c": "B-5.22"}, {"t": "Nguyễn Văn Hùng", "c": "B-5.24"}, {"t": "Đoàn Thị Vân Anh", "c": "B-5.25"}, {"t": "Phạm Tiến Lực", "c": "B-6.02"}, {"t": "Nguyễn Tiến Linh", "c": "B-6.06"}, {"t": "Nguyễn Thị Nga", "c": "B-6.08"}, {"t": "Phạm Việt Hà", "c": "B-6.10"}, {"t": "Cao Thành Lực", "c": "B-6.11"}, {"t": "Vũ Thị Bích Thủy", "c": "B-6.16"}, {"t": "Nguyễn Minh Khanh", "c": "B-6.17"}, {"t": "Nguyễn Thị Bích Phượng", "c": "B-6.18"}, {"t": "Tạ Thị Kim Chi", "c": "B-6.19"}, {"t": "Lê Thị Ngọc Bích", "c": "B-6.24"}, {"t": "Lê Ánh Linh", "c": "B-7.02"}, {"t": "Hà Thị Diệu Anh", "c": "B-7.04"}, {"t": "Trần Thị Hồng Hạnh", "c": "B-7.08"}, {"t": "Nguyễn Thị Thuỷ", "c": "B-7.16"}, {"t": "Lục Thị Hồng Chiến", "c": "B-7.19"}, {"t": "Trần Văn Trung", "c": "B-7.20"}, {"t": "Nguyễn Thị Xuân Dung", "c": "B-8.02"}, {"t": "Trần Ngô Hùng", "c": "B-8.07"}, {"t": "Ngô Quốc Toản", "c": "B-8.12"}, {"t": "Nguyễn Chí Đức", "c": "B-8.17"}, {"t": "Nguyễn Phương Nhung", "c": "B-8.18"}, {"t": "Vương Tiến Đức", "c": "B-8.19"}, {"t": "Nguyễn Thị Thanh Thủy", "c": "B-8.20"}, {"t": "Vũ Thị Quỳnh", "c": "B-8.24"}, {"t": "Nguyễn Thanh Long", "c": "B-9.06"}, {"t": "Trần Thị Thúy Vi", "c": "B-9.08"}, {"t": "Phạm Nghĩa Tuyển", "c": "C-2.02"}, {"t": "Lê Mỹ Linh", "c": "C-2.12"}, {"t": "Vũ Văn Mạnh", "c": "C-2.20"}, {"t": "Phạm Thị Thủy", "c": "C-3.02"}, {"t": "Nguyễn Quang Cường", "c": "C-3.03"}, {"t": "Đàm Nguyệt Nga", "c": "C-3.04"}, {"t": "Hà Thị Viên", "c": "C-3.07"}, {"t": "Trần Thị Nhung", "c": "C-3.08"}, {"t": "Trần Thanh Sơn", "c": "C-3.09"}, {"t": "Trần Thị Kim Thoa", "c": "C-3.18"}, {"t": "Vũ Thị Thùy", "c": "C-3.20"}, {"t": "Vũ Đức Thuỳ", "c": "C-4.02"}, {"t": "Quách Tuấn Linh", "c": "C-4.06"}, {"t": "Phạm Thị Tình", "c": "C-4.07"}, {"t": "Đinh Thị Yến", "c": "C-4.12"}, {"t": "Nguyễn Thành Luân", "c": "C-4.16"}, {"t": "Đinh Minh Tuân", "c": "C-4.20"}, {"t": "Đỗ Thị Hương", "c": "C-5.02"}, {"t": "Chu Kim Phúc", "c": "C-5.06"}, {"t": "Ngô Thị Hoa", "c": "C-5.07"}, {"t": "Trần Hoàng Việt", "c": "C-5.08"}, {"t": "Nguyễn Thị Phương Anh", "c": "C-5.12"}, {"t": "Nhiếp Thị Phương Nhung", "c": "C-5.19"}, {"t": "Vũ Thị Hoài", "c": "C-5.20"}, {"t": "Bùi Ngọc Anh", "c": "C-6.07"}, {"t": "Nguyễn Việt Đức", "c": "C-6.08"}, {"t": "Vũ Thúy Linh", "c": "C-6.10"}, {"t": "Đỗ Thị Chuyền", "c": "C-6.11"}, {"t": "Doãn Thị Thanh", "c": "C-6.12"}, {"t": "Phạm Đình Thư", "c": "C-6.15"}, {"t": "Nguyễn Tuấn Hiệp", "c": "C-6.16"}, {"t": "Trần Quốc Hải", "c": "C-6.18"}, {"t": "Phạm Viết Lý", "c": "C-6.19"}, {"t": "Nguyễn Việt Thái", "c": "C-7.02"}, {"t": "Trần Văn Phúc", "c": "C-7.07"}, {"t": "Trần Tùng Lâm", "c": "C-7.10"}, {"t": "Đặng Thị Hồng", "c": "C-7.12"}, {"t": "Bùi Minh Hiển", "c": "C-7.16"}, {"t": "Vũ Văn Quyết", "c": "C-8.02"}, {"t": "Vũ Đức Quang", "c": "C-8.06"}, {"t": "Nguyễn Thanh Hoà", "c": "C-8.07"}, {"t": "Phạm Thị Minh", "c": "C-8.12"}, {"t": "Trần Trọng Quyền", "c": "C-9.04"}, {"t": "Đặng Thanh Nghị", "c": "C-9.06"}, {"t": "Nguyễn Thành Nam", "c": "C-9.07"}, {"t": "Nguyễn Văn Đạt", "c": "C-9.16"}, {"t": "Tạ Ngọc Hải Linh", "c": "C-9.18"}];
+
+const $ = id => document.getElementById(id);
+const nameEl = $('fullName'), sugEl = $('sugList'), unitEl = $('unitInput'),
+      phoneEl = $('phone'), amtEl = $('amount'), noteEl = $('note'),
+      errEl = $('errBox'), pickedEl = $('pickedBox');
+
+function boDau(s){ return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim(); }
+
+nameEl.addEventListener('input', () => {
+  const q = boDau(nameEl.value);
+  pickedEl.style.display = 'none';
+  if (q.length < 2){ sugEl.style.display = 'none'; return; }
+  const hits = KHACH.filter(k => boDau(k.t).includes(q)).slice(0, 8);
+  if (!hits.length){ sugEl.style.display = 'none'; return; }
+  sugEl.innerHTML = hits.map((k,i) =>
+    `<div class="sug-item" data-i="${KHACH.indexOf(k)}"><span class="nm">${k.t}</span><span class="un">${k.c}</span></div>`).join('');
+  sugEl.style.display = 'block';
+  sugEl.querySelectorAll('.sug-item').forEach(el => el.addEventListener('click', () => {
+    const k = KHACH[+el.dataset.i];
+    nameEl.value = k.t; unitEl.value = k.c;
+    pickedEl.textContent = 'Đã chọn: ' + k.t + ' — căn hộ ' + k.c;
+    pickedEl.style.display = 'block';
+    sugEl.style.display = 'none';
+    phoneEl.focus();
+  }));
+});
+document.addEventListener('click', e => { if (!e.target.closest('.suggest')) sugEl.style.display = 'none'; });
+
+amtEl.addEventListener('input', () => {
+  const digits = amtEl.value.replace(/\D/g,'').slice(0, 12);
+  amtEl.value = digits ? Number(digits).toLocaleString('vi-VN') : '';
+  $('amountWords').textContent = digits ? ('= ' + Number(digits).toLocaleString('vi-VN') + ' đồng') : '';
+});
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  errEl.style.display = 'none';
+  const name = nameEl.value.trim(), phone = phoneEl.value.replace(/\s/g,''),
+        unit = unitEl.value.trim().toUpperCase(), digits = amtEl.value.replace(/\D/g,'');
+  const bad = [];
+  if (name.length < 3) bad.push('họ và tên');
+  if (!/^0\d{9}$/.test(phone)) bad.push('số điện thoại (10 số, bắt đầu bằng 0)');
+  if (!/^[BC]-\d+\.\d+$/.test(unit)) bad.push('mã căn hộ (đúng dạng B-2.15 hoặc C-3.07)');
+  if (!digits || +digits < 1000000) bad.push('số tiền duyệt vay');
+  if (bad.length){
+    errEl.textContent = 'Quý khách vui lòng kiểm tra lại: ' + bad.join('; ') + '.';
+    errEl.style.display = 'block'; return;
+  }
+  const btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'Đang gửi...';
+  const body = new URLSearchParams();
+  body.set(ENTRY.name, name); body.set(ENTRY.phone, phone);
+  body.set(ENTRY.unit, unit); body.set(ENTRY.amount, digits);
+  body.set(ENTRY.note, noteEl.value.trim());
+  try {
+    await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', headers: {'Content-Type':'application/x-www-form-urlencoded'}, body });
+    $('f').style.display = 'none'; $('doneBox').style.display = 'block';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  } catch(err){
+    btn.disabled = false; btn.textContent = 'Gửi khai báo';
+    errEl.textContent = 'Gửi chưa thành công, Quý khách vui lòng thử lại.';
+    errEl.style.display = 'block';
+  }
+});
+$('againBtn').addEventListener('click', () => location.reload());
+</script>
+</body>
+</html>
