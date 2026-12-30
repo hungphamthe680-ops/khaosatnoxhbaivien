@@ -201,6 +201,9 @@
   .modal button{width:100%;min-height:52px;border-radius:10px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px}
   .modal .redo{background:var(--navy);color:#fff;border:none}
   .modal .stop{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .modal.confirm h2{color:var(--navy)}
+  .confirm-summary{background:#F6F9FC;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 6px;text-align:left;font-size:15px;line-height:1.8}
+  .confirm-summary b{color:var(--navy)}
 </style>
 </head>
 <body>
@@ -311,6 +314,16 @@
     <p id="redoText">Quý khách đã tham gia khảo sát cho căn hộ này. Thông tin lần trước đúng hay sai?<br><br>Nếu <b>đúng</b>, Quý khách nhấn “Đúng — OK” để kết thúc, không cần gửi lại.<br>Nếu <b>sai</b>, Quý khách nhấn “Sai — làm lại” để điền lại, bản mới sẽ thay bản cũ.</p>
     <button type="button" class="redo" id="redoStop">Đúng — OK</button>
     <button type="button" class="stop" id="redoYes">Sai — làm lại</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="confirmModal" role="alertdialog" aria-modal="true">
+  <div class="modal confirm">
+    <h2>Xác nhận lại thông tin</h2>
+    <p>Quý khách kiểm tra lại thông tin đã điền. Thông tin có đúng không?</p>
+    <div class="confirm-summary" id="confirmSummary"></div>
+    <button type="button" class="redo" id="confirmOk">Đúng — OK, ghi nhận</button>
+    <button type="button" class="stop" id="confirmEdit">Không đúng — sửa lại</button>
   </div>
 </div>
 <script>
@@ -590,6 +603,29 @@ $("surveyForm").addEventListener("submit", async function(e){
   }
   if(!ok){ if(firstBad) firstBad.scrollIntoView({behavior:"smooth", block:"center"}); return; }
   if(redoConfirmedUnit !== state.unit && await alreadySubmitted(state.unit)){ checkRedo(state.unit); return; }
+
+  pendingSubmit = {name:name, phone:phone, loan:loan};
+  $("confirmSummary").innerHTML =
+    "Họ và tên: <b>" + escapeHtml(name) + "</b><br>" +
+    "Số điện thoại: <b>" + escapeHtml(phone) + "</b><br>" +
+    "Căn hộ: <b>" + escapeHtml(state.unit) + "</b><br>" +
+    "Giá trị căn hộ: <b>" + fmtMoney(state.price) + "</b><br>" +
+    "Số tiền dự kiến vay: <b>" + fmtMoney(loan) + "</b> (" + fmtPct(loan / state.price * 100) + " giá trị căn hộ)";
+  $("confirmModal").classList.add("show");
+});
+
+var pendingSubmit = null;
+$("confirmEdit").addEventListener("click", function(){
+  $("confirmModal").classList.remove("show");
+  pendingSubmit = null;
+  window.scrollTo({top:0, behavior:"smooth"});
+  $("fullName").focus();
+});
+$("confirmOk").addEventListener("click", function(){
+  if(!pendingSubmit) return;
+  $("confirmModal").classList.remove("show");
+  var name = pendingSubmit.name, phone = pendingSubmit.phone, loan = pendingSubmit.loan;
+  pendingSubmit = null;
 
   var btn = $("submitBtn");
   btn.disabled = true; btn.textContent = "Đang gửi…";
